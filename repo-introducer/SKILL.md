@@ -46,14 +46,16 @@ user-invocable: true
 
 ### 第 4 步：存档（默认自动保存）
 
-生成介绍后，**自动保存**到 Obsidian vault 的 `开源项目/{repo-name}.介绍.md`。
+生成介绍后，**自动保存**到 Obsidian vault 的 `凤梨/开源项目/{jd-id} {repo-name}.md`。
 
-> 注意：Skill 默认写入 Obsidian vault 路径 `{vault}/开源项目/`。如果 vault 不可用，则写入 `~/.claude/skills/repo-introducer/output/`。
+> 路径规则：`{vault}/凤梨/开源项目/`，文件命名遵循 Johnny Decimal 编号（自动递增，如 `11.03`、`11.04`）。如果 vault 不可用，则回退到 `~/.claude/skills/repo-introducer/output/`。
 
 存档时使用以下 frontmatter：
 
 ```yaml
 ---
+jd-id: "{auto-incremented}"
+status: active
 repo: {owner}/{repo}
 url: {repo_url}
 stars: {star_count}
@@ -64,6 +66,8 @@ tags:
   - repo-intro
 ---
 ```
+
+文件内容以 `[[00.01 Home]]` 回链开头，再紧接 10 段介绍。
 
 ---
 
@@ -184,9 +188,9 @@ tags:
 
 **默认自动保存**，无需等待用户指令。
 
-1. 在 Obsidian vault 中创建 `开源项目/` 目录（如不存在）
-2. 写入 `开源项目/{repo-name}.介绍.md`，包含 YAML frontmatter + 完整 10 段介绍
-3. 回复中告知用户保存路径
+1. 扫描 `凤梨/开源项目/` 已有 JD 编号，自动递增（如已有 `11.03`，下一个为 `11.04`）
+2. 写入 `凤梨/开源项目/{jd-id} {repo-name}.md`，包含 JD frontmatter + `[[00.01 Home]]` 回链 + 完整 10 段介绍
+3. 回复中告知用户保存路径（使用 wikilink 格式）
 
 如果 vault 路径不可用，回退到 `~/.claude/skills/repo-introducer/output/{repo-name}.介绍.md`。
 
